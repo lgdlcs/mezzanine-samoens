@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mezzanine — Restaurant à Samoëns</title>
+  <meta name="description" content="Restaurant à Samoëns. Fondue Septimiche, pierrade, raclette et spécialités savoyardes revisitées. Produits locaux, fruits et légumes 100% bio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Zenchef SDK -->
+  <script id="zenchef-sdk" async src="https://sdk.zenchef.com/v1/sdk.min.js"></script>
+  <script>
+    window.restaurantId = 359894;
+    window.lang = "fr";
+    window.API_URL = "//api.zenchef.com/api/v1/";
+  </script>
+</head>
+<body>
+
+  <!-- ═══ NAV ═══ -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">MEZZANINE</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#philosophie">Philosophie</a></li>
+      <li><a href="#carte">Carte</a></li>
+      <li><a href="#galerie">Galerie</a></li>
+      <li><a href="#infos">Infos</a></li>
+      <li><a href="#" class="nav-cta" onclick="openZenchef(); return false;">Réserver</a></li>
+    </ul>
+  </nav>
+
+  <!-- ═══ HERO — SPLIT LAYOUT ═══ -->
+  <header class="hero" id="hero">
+    <div class="hero-left">
+      <div class="hero-left-inner">
+        <span class="hero-location">Samoëns · 74340</span>
+        <h1 class="hero-title">Mezza<br>nine</h1>
+        <div class="hero-divider"></div>
+        <p class="hero-tagline">Cuisine de montagne<br>esprit libre</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn btn-primary" onclick="openZenchef(); return false;">Réserver</a>
+          <a href="#carte" class="btn btn-ghost">La Carte ↓</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="https://www.mezzaninesamoens.fr/i/mezzanine-571271/3/5/9/8/9/4/1/5/1/8/6/6/9/1675679543_268/7ab42e8c6a3c60202ed55536d95f8c11.clandscape_hd.png" alt="Fondue Septimiche Mezzanine">
+    </div>
+  </header>
+
+  <!-- ═══ MARQUEE ═══ -->
+  <div class="marquee">
+    <div class="marquee-inner">
+      <span>Produits locaux</span><span class="dot">·</span>
+      <span>Fruits &amp; légumes 100% bio</span><span class="dot">·</span>
+      <span>Fait maison</span><span class="dot">·</span>
+      <span>La Septimiche</span><span class="dot">·</span>
+      <span>Produits locaux</span><span class="dot">·</span>
+      <span>Fruits &amp; légumes 100% bio</span><span class="dot">·</span>
+      <span>Fait maison</span><span class="dot">·</span>
+      <span>La Septimiche</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- ═══ PHILOSOPHIE ═══ -->
+  <section class="section section-split" id="philosophie">
+    <div class="split-img">
+      <img src="https://www.mezzaninesamoens.fr/i/mezzanine-653369/3/5/9/8/9/4/1/5/1/8/6/6/9/1715961679_109/1a95148feb8a664e33d567a3ab5c6c2d.clandscape_hd.jpg" alt="Intérieur Mezzanine" loading="lazy">
+    </div>
+    <div class="split-text">
+      <span class="label">Notre philosophie</span>
+      <h2>Restaurant<br>« pas trop »<br>traditionnel</h2>
+      <p>
+        La désormais célèbre « Septimiche » : fondue servie dans une miche de pain croustillante. 
+        Pierrade, raclette au lait cru, reblochon qui fond… et des cocktails signés maison.
+      </p>
+      <p>
+        On aime le local, le bio, et les gens qui ne se prennent pas trop au sérieux.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══ PHOTO TRIO ═══ -->
+  <section class="photo-trio">
+    <img src="https://www.mezzaninesamoens.fr/i/mezzanine-653370/3/5/9/8/9/4/1/5/1/8/6/6/9/1715961691_386/d46c7ed029d96c6ba8e4de67a288be41.clandscape_hd.jpg" alt="Ambiance" loading="lazy">
+    <img src="https://www.mezzaninesamoens.fr/i/mezzanine-653375/3/5/9/8/9/4/1/5/1/8/6/6/9/1715961704_416/bfa21341bbcd2ffb00205551b2bda83e.clandscape_hd.jpg" alt="Détail" loading="lazy">
+    <img src="https://www.mezzaninesamoens.fr/i/mezzanine-653371/3/5/9/8/9/4/1/5/1/8/6/6/9/1715961695_308/221e8195096de432ea557a88433b9523.clandscape_hd.jpg" alt="Intérieur" loading="lazy">
+  </section>
+
+  <!-- ═══ LA CARTE ═══ -->
+  <section class="section section-carte" id="carte">
+    <div class="container reveal">
+      <span class="label center">Carte &amp; Menus</span>
+      <h2 class="section-heading">La Carte</h2>
+      <div class="menu-tabs" id="menuTabs">
+        <button class="menu-tab active" data-tab="septimiches">Septimiches</button>
+        <button class="menu-tab" data-tab="partager">À Partager</button>
+        <button class="menu-tab" data-tab="plats">Plats</button>
+        <button class="menu-tab" data-tab="desserts">Desserts</button>
+        <button class="menu-tab" data-tab="aperos">Apéros</button>
+        <button class="menu-tab" data-tab="drinks">Drinks</button>
+      </div>
+      <div class="menu-content" id="menuContent"></div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA RÉSERVER ═══ -->
+  <section class="section-cta">
+    <div class="cta-inner">
+      <h2>Envie de goûter ?</h2>
+      <p>Réservation recommandée — surtout le week-end</p>
+      <a href="#" class="btn btn-primary btn-lg" onclick="openZenchef(); return false;">Réserver une table</a>
+    </div>
+  </section>
+
+  <!-- ═══ GALERIE ═══ -->
+  <section class="section section-galerie" id="galerie">
+    <div class="container reveal">
+      <span class="label center">Ambiance</span>
+      <h2 class="section-heading">Galerie</h2>
+      <div class="masonry">
+        <div class="masonry-item tall">
+          <img src="https://www.mezzaninesamoens.fr/i/mezzanine-de0cc07c-8c38-4df2-ad72-136ed9b07219-jpg/uploaded-files/359894/albums/36380/q1wo1ktLzeo2FFjeXEndAgQ40tOWGvr0Yw9rsJ6a.clandscape_hd.jpg" alt="Mezzanine" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="https://www.mezzaninesamoens.fr/i/mezzanine-faeb4834-ffdc-447e-8cbd-d3ec01d1e384-jpg/uploaded-files/359894/albums/36380/oOn82nkz2Vuok0HL3OmAQSjLuHmlior9mmVRbXBR.clandscape_hd.jpg" alt="Mezzanine" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="https://www.mezzaninesamoens.fr/i/mezzanine-c9da2961-fa0d-4bce-84e8-365d20711d33-jpg/uploaded-files/359894/albums/36380/6j7F8ZBUpNzPZ2GO6aYlZktkEs489ALoOhEf9Siy.clandscape_hd.jpg" alt="Mezzanine" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="https://www.mezzaninesamoens.fr/i/mezzanine-dedb5d19-0684-4a50-a08a-3425df73cd97-jpg/uploaded-files/359894/albums/36380/NeUVvUK1amkBjTe5sTYZXXJaxrKULnj867DDGUat.clandscape_hd.jpg" alt="Mezzanine" loading="lazy">
+        </div>
+        <div class="masonry-item">
+          <img src="https://www.mezzaninesamoens.fr/i/mezzanine-ded766ba-30a4-47a8-aa6a-7b01552646f0-jpg/uploaded-files/359894/albums/36380/snrj8wfz8btwynR0IGT2CoGr5mRJv1uBm0elycLh.clandscape_hd.jpg" alt="Mezzanine" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ INFOS + MAP ═══ -->
+  <section class="section section-infos" id="infos">
+    <div class="container reveal">
+      <span class="label center">Pratique</span>
+      <h2 class="section-heading">Infos</h2>
+      <div class="infos-and-map">
+        <div class="infos-columns">
+          <div class="info-col">
+            <h3>Horaires</h3>
+            <dl class="hours">
+              <div><dt>Lun — Mar</dt><dd>18h30 – 21h00</dd></div>
+              <div class="closed"><dt>Mercredi</dt><dd>Fermé</dd></div>
+              <div><dt>Jeu — Ven</dt><dd>18h30 – 21h00</dd></div>
+              <div><dt>Samedi</dt><dd>11h45 – 13h15 · 18h30 – 21h00</dd></div>
+              <div><dt>Dimanche</dt><dd>18h30 – 21h00</dd></div>
+            </dl>
+          </div>
+          <div class="info-col">
+            <h3>Contact</h3>
+            <a href="tel:0450536522" class="phone">04 50 53 65 22</a>
+            <h3 class="mt">Bon à savoir</h3>
+            <ul class="checklist">
+              <li>Produits frais &amp; locaux</li>
+              <li>Fruits &amp; légumes 100% bio</li>
+              <li>Tout est fait maison</li>
+              <li>CB · Espèces · Chèques vacances</li>
+            </ul>
+            <div class="info-btns">
+              <a href="#" class="btn btn-primary btn-sm" onclick="openZenchef(); return false;">Réserver</a>
+              <a href="https://www.mezzaninesamoens.fr/bons-d-achats/" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Bons cadeaux</a>
+            </div>
+          </div>
+        </div>
+        <div class="map-card">
+          <iframe
+            src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8&q=Mezzanine+37+Chemin+des+Bornes+74340+Samoëns&center=46.0831871,6.7257653&zoom=16"
+            width="100%" height="320" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="Mezzanine sur Google Maps">
+          </iframe>
+          <div class="map-card-footer">
+            <p>37 Chemin des Bornes · 74340 Samoëns</p>
+            <a href="https://www.google.com/maps/dir/?api=1&destination=Mezzanine+37+Chemin+des+Bornes++74340+Samo%C3%ABns+fr" target="_blank" rel="noopener">Itinéraire →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-logo">MEZZANINE</p>
+        <p class="footer-addr">37 Chemin des Bornes · 74340 Samoëns</p>
+      </div>
+      <div class="footer-links">
+        <a href="#carte">La Carte</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#infos">Infos</a>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/mezzaninesamoens" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/lamezzaninesamoens/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Mezzanine</p>
+    </div>
+  </footer>
+
+  <script src="menu-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
