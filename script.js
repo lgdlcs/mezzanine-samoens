@@ -5,7 +5,7 @@
 
 // ─── GOOGLE SHEET CONFIG ───
 const SHEET_ID = '1BYKTv7WsaGLgNFEhxZbcFIp7hcrgH2la1xFqOmjt5g0';
-const SHEET_NAME = 'menu-Mezzanine';
+const SHEET_NAME = window.SHEET_NAME_OVERRIDE || 'menu-Mezzanine';
 const SHEET_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(SHEET_NAME)}`;
 
 // Tab key → display title mapping
